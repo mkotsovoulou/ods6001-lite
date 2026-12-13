@@ -1,0 +1,26 @@
+{
+  "course": "Intro to Programming",
+  "term": "Fall 2026",
+  "students": [
+    {
+      "name": "Maria",
+      "age": 20,
+      "major": "Computer Science"
+    },
+    {
+      "name": "Nikos",
+      "age": 22,
+      "major": "Mathematics"
+    },
+    {
+      "name": "Elena",
+      "age": 19,
+      "major": "Physics"
+    },
+    {
+      "name": "Dimitris",
+      "age": 21,
+      "major": "Computer Science"
+    }
+  ]
+}
