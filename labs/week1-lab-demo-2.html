@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 1 lab: write programs</title>
+<meta name="claude:search" content="An interactive Python lab for beginners: write small .py scripts and run them in the browser. Covers running a script, input(), string concatenation, type casting with float() and str(), f-strings with width and decimal formatting, comments, and built-in functions max, min, len, sum, abs and round. Looks like a dark code editor and terminal beside numbered lesson steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#111d47;--line:#223070;--ink:#eef1ff;--dim:#a9b3dd;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c;--mono:"Red Hat Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",sans-serif;line-height:1.05;margin:0}
+code,pre,textarea{font-family:var(--mono)}code{overflow-wrap:anywhere;color:var(--teal)}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:1240px;margin:auto;padding:40px 20px 28px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+.top h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+.top p{color:var(--dim);max-width:60ch;margin:14px 0 0}
+.status{display:inline-flex;gap:8px;align-items:center;margin-top:18px;font-size:14px;color:var(--dim)}
+.status i{width:10px;height:10px;border-radius:50%;background:var(--yel)}
+.status.ok i{background:var(--teal)}
+.hero{background:#060c22;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px #0008}
+.hero .bar{display:flex;gap:6px;padding:10px 14px;background:#0e1838;align-items:center}
+.hero .bar b{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.hero .bar span{margin-left:10px;font:13px var(--mono);color:var(--dim)}
+.hero pre{margin:0;padding:18px 20px;font-size:15px;line-height:1.7;min-height:230px;white-space:pre-wrap}
+.hero .src{border-bottom:1px dashed var(--line);min-height:0}
+.p{color:var(--yel)}.e{color:#ff8a76}.o{color:var(--ink)}.c{color:var(--dim)}.k{color:var(--teal)}.u{color:var(--yel);font-weight:600}
+.cur{display:inline-block;width:9px;height:1.1em;vertical-align:-3px;background:var(--teal);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+@media(max-width:820px){.top{grid-template-columns:1fr}}
+</style>
+<header class="top">
+  <div>
+    <h1>Week 1 lab: write your first programs</h1>
+    <p>In the first lab you typed one line at a time at the <code>&gt;&gt;&gt;</code> prompt. Now you'll write <b>scripts</b>: lines saved together in a <code>.py</code> file and run in one go. Each step below is a small program. Guess what it will do, then press <b>Run</b>. If the program asks a question with <code>input()</code>, the answers come from the <b>keyboard</b> box, so you can change them and run it again.</p>
+    <div class="status" id="status"><i></i><span>Starting Python…</span></div>
+  </div>
+  <div class="hero" aria-hidden="true">
+    <div class="bar"><b></b><b></b><b></b><span>first.py</span></div>
+<pre class="src"><span class="c">1</span>  name = <span class="k">input</span>(<span class="o">"What is your name? "</span>)
+<span class="c">2</span>  balance = <span class="k">float</span>(<span class="k">input</span>(<span class="o">"Balance? "</span>))
+<span class="c">3</span>  <span class="k">print</span>(f<span class="o">"Hi {name}, you have {balance:.2f}"</span>)</pre>
+<pre><span class="c">$ python first.py</span>
+What is your name? <span class="u">Maira</span>
+Balance? <span class="u">5432.4324</span>
+Hi Maira, you have 5432.43
+<span class="c">$ </span><span class="cur"></span></pre>
+  </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:#0b1433ee;backdrop-filter:blur(6px);border-block:1px solid var(--line)}
+.nav>div:first-child{max-width:1240px;margin:auto;padding:8px 20px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;color:var(--dim);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px}
+.nav a:hover{color:var(--ink);background:var(--panel)}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav" aria-label="Lab sections"><div id="navLinks"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<style>
+main{max-width:1240px;margin:auto;padding:28px 20px 60px}
+.sec{margin:36px 0 14px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.sec h2{font-size:clamp(26px,4vw,34px);font-weight:800}
+.sec span{color:var(--dim)}
+.step{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
+.step.done{border-color:#2f6f86}
+.txt{padding:20px 22px}
+.txt h3{font-size:20px;font-weight:500;margin-bottom:8px}
+.txt p{margin:0 0 10px;color:var(--dim)}.txt p b{color:var(--ink)}
+.guess{margin-top:12px}.guess>span{display:block;font-size:14px;color:var(--yel);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#0b1433;color:var(--ink);font-family:var(--mono);font-size:14px}
+.chips button[aria-pressed=true]{border-color:var(--yel);background:#2a2a1a}
+.chips button.right{border-color:var(--teal);background:#103a40}
+.chips button.wrong{border-color:var(--red);background:#3a1712}
+.verdict{margin-top:10px;font-size:15px;min-height:1.5em}
+.term{background:#060c22;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.tab{display:flex;align-items:center;gap:8px;padding:8px 16px;background:#0e1838;border-bottom:1px solid var(--line);font:13px var(--mono);color:var(--dim)}
+.tab b{color:var(--ink);font-weight:400;border-bottom:2px solid var(--teal);padding-bottom:2px}
+.code{display:flex;gap:12px;padding:12px 16px 6px;align-items:flex-start}
+.code .ln{font-family:var(--mono);padding-top:2px;flex:none;line-height:1.7;color:#56609a;text-align:right;min-width:1.5em;user-select:none}
+.code textarea{flex:1;background:transparent;border:0;color:var(--ink);font-size:16px;line-height:1.7;resize:none;padding:2px 0;overflow:hidden;outline-offset:4px;white-space:pre;overflow-x:auto}
+.kbd{margin:4px 16px 6px;padding:8px 12px;border:1px dashed #5a5a2a;border-radius:10px;background:#14142a}
+.kbd label{display:block;font-size:13px;color:var(--yel);margin-bottom:4px}
+.kbd textarea{width:100%;background:transparent;border:0;color:var(--yel);font-size:15px;line-height:1.6;resize:vertical;padding:0}
+.acts{display:flex;gap:8px;padding:6px 16px 12px;flex-wrap:wrap}
+.run{min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--teal);color:#06202a;font-weight:600}
+.run:disabled{opacity:.45;cursor:wait}
+.ghost{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--dim)}
+.out{margin:0;padding:12px 16px 16px;border-top:1px dashed var(--line);font-size:15px;line-height:1.6;white-space:pre-wrap;min-height:52px;color:var(--ink)}
+.out:empty::before{content:"Terminal output appears here";color:#56609a}
+.why{margin:0 16px 16px;padding:12px 14px;border-radius:10px;background:#3a1712;border-left:4px solid var(--red);font-size:15px}
+.why b{color:#ffb4a6}
+.tip{margin:0 16px 16px;padding:12px 14px;border-radius:10px;background:#0f2f45;border-left:4px solid var(--teal);font-size:15px}
+@media(max-width:820px){.step{grid-template-columns:1fr}.term{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<main id="lab"></main>
+
+<style>
+.end{background:var(--yel);color:#141a33}
+.end div{max-width:1240px;margin:auto;padding:44px 20px;display:grid;gap:24px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+.end h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+.end ol{margin:0;padding-left:20px}.end li{margin:6px 0}
+.end code{color:#1d2a8a;font-weight:600}
+@media(max-width:820px){.end div{grid-template-columns:1fr}}
+</style>
+<section class="end">
+  <div>
+    <div>
+      <h2>Now write them in your own Codespace</h2>
+      <p>The browser version is for practice. In your GitHub Codespace you'll type the programs into real files and run them from the terminal, exactly as in the video.</p>
+    </div>
+    <ol>
+      <li>In your Codespace, choose <b>File → New File</b> and save it as <code>first.py</code>.</li>
+      <li>Type the program from this lab yourself rather than pasting it, and save with Ctrl+S (Cmd+S on a Mac).</li>
+      <li>In the <b>Terminal</b>, run it with <code>python first.py</code>. When the program waits, type your answer and press Enter.</li>
+      <li>Make a second file, <code>second.py</code>, for the built-in functions, and run it with <code>python second.py</code>.</li>
+    </ol>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+<script>
+{
+const S=[
+{sec:"Scripts",id:"scripts",title:"Your first script",file:"first.py",
+ text:"A <b>script</b> is a text file of Python code with the extension <code>.py</code>. You save it, then run the whole file from the terminal with <code>python first.py</code>. Unlike the REPL, a script shows nothing unless you <code>print()</code> it.",
+ code:'print("hello world")',ask:"What appears in the terminal?",choices:["hello world",'print("hello world")',"nothing"],ans:0},
+
+{sec:"input()",id:"input",title:"Ask the user a question",file:"first.py",
+ text:"<code>input()</code> shows a message and then <b>stops the program</b> until the user types something and presses Enter. Whatever they typed comes back as a value, which we store in a variable. Then <code>+</code> joins two strings together (<b>concatenation</b>).",
+ code:'print("hello world")\nname = input("What is your name? ")\nprint("Welcome " + name)',stdin:"Maira",
+ ask:"What does the program do when it reaches input()?",choices:["waits for the user","skips it","shows an error"],ans:0,
+ tip:"Change the name in the keyboard box and run again. Same program, different output."},
+{title:"A second question (with a bug)",file:"first.py",
+ text:"Let's also ask for the last name and print both. This version has the same mistake as in the video. Look closely at line 3 before you run it.",
+ code:'name = input("What is your name? ")\nprint("Welcome " + name)\nlastname = input("What is your last name? "\nprint(name + lastname)',stdin:"Maira\nKotsovoulou",
+ ask:"What happens when you run it?",choices:["it prints both names","SyntaxError","NameError"],ans:1,
+ why:{SyntaxError:"<b>SyntaxError</b>: the bracket after <code>input(</code> on line 3 is never closed. Python reads the whole file before running any of it, so <b>nothing</b> runs, not even line 1. Add the missing <code>)</code> and run again."}},
+{title:"Where's the space?",file:"first.py",
+ text:"The bug is fixed. Python does <b>exactly</b> what you tell it, and you told it to stick the two strings together.",
+ code:'name = input("What is your name? ")\nprint("Welcome " + name)\nlastname = input("What is your last name? ")\nprint(name + lastname)',stdin:"Maira\nKotsovoulou",
+ ask:"What does the last line print?",choices:["MairaKotsovoulou","Maira Kotsovoulou","name lastname"],ans:0},
+{title:"Add the space",file:"first.py",
+ text:"A space is a character too. Put one in its own string between the two names: <code>name + \" \" + lastname</code>.",
+ code:'name = input("What is your name? ")\nprint("Welcome " + name)\nlastname = input("What is your last name? ")\nprint(name + " " + lastname)',stdin:"Maira\nKotsovoulou"},
+
+{sec:"Type casting",id:"casting",title:"input() always gives you text",file:"first.py",
+ text:"Now we ask for an account balance. The user types digits and thinks it's a number, but <code>input()</code> always returns a <b>string</b>. Let's ask Python with <code>type()</code>.",
+ code:'balance = input("Account balance? ")\nprint(type(balance))',stdin:"5432.43",
+ ask:"What type is balance?",choices:["<class 'str'>","<class 'float'>","<class 'int'>"],ans:0},
+{title:"Convert it with float()",file:"first.py",
+ text:"To use the answer as a number we <b>typecast</b> it. Wrap the <code>input()</code> call inside <code>float()</code> (or <code>int()</code> for whole numbers), and whatever the user typed is converted.",
+ code:'balance = float(input("Account balance? "))\nprint(type(balance))',stdin:"5432.43",
+ ask:"Now what type is balance?",choices:["<class 'str'>","<class 'float'>","<class 'int'>"],ans:1,
+ tip:"Try typing <code>abc</code> in the keyboard box. <code>float()</code> can't convert it, and you'll get a <b>ValueError</b>."},
+
+{sec:"Formatting output",id:"format",title:"Text or variable?",file:"first.py",
+ text:"Anything inside quotes, single or double, is <b>text</b> that Python prints as it is. A word <b>without</b> quotes is a <b>variable</b>, and Python looks up its value in memory. So <code>\" balance:\"</code> is text and <code>balance</code> is the number. Let's join them all.",
+ code:'name = input("What is your name? ")\nlastname = input("What is your last name? ")\nbalance = float(input("Account balance? "))\nprint(name + " " + lastname + " balance:" + balance)',stdin:"Maira\nKotsovoulou\n5432.43",
+ ask:"Will line 4 work?",choices:["yes","TypeError","SyntaxError"],ans:1,
+ why:{TypeError:"<b>TypeError</b>: <code>+</code> can join a string to a string, but not a string to a float. Python won't guess what you mean."}},
+{title:"Cast back with str()",file:"first.py",
+ text:"Typecasting again, the other way this time. <code>str(balance)</code> gives a <b>temporary</b> text version of the number, so it can be joined to the other strings. The variable itself stays a float.",
+ code:'name = input("What is your name? ")\nlastname = input("What is your last name? ")\nbalance = float(input("Account balance? "))\nprint(name + " " + lastname + " balance:" + str(balance))',stdin:"Maira\nKotsovoulou\n5432.43"},
+{title:"f-strings: no more +",file:"first.py",
+ text:"Put an <code>f</code> before the opening quote. Everything inside is text, <b>except</b> what you put in curly brackets <code>{ }</code>: those are variables, and Python swaps in their values. No <code>+</code>, no <code>str()</code>, one single string.",
+ code:'name = input("What is your name? ")\nlastname = input("What is your last name? ")\nbalance = float(input("Account balance? "))\nprint(f"{name}, {lastname} balance: {balance}")',stdin:"Maira\nKotsovoulou\n5432.43"},
+{title:"Widths and decimal places",file:"first.py",
+ text:"After a colon inside the brackets you can say <b>how</b> to show a value. <code>{name:10}</code> uses 10 character spaces, <code>{lastname:20}</code> uses 20, and <code>{balance:.2f}</code> shows a float with exactly 2 decimal places.",
+ code:'name = input("What is your name? ")\nlastname = input("What is your last name? ")\nbalance = float(input("Account balance? "))\nprint(f"{name:10}, {lastname:20} balance: {balance:.2f}")',stdin:"Maira\nKotsovoulou\n32.4324324",
+ ask:"How is 32.4324324 shown with :.2f?",choices:["32.43","32.4324324","32"],ans:0,
+ tip:"Try a short name such as <code>Al</code>: the gap after it grows, because the name always takes up 10 spaces."},
+
+{sec:"Comments",id:"comments",title:"Notes for humans",file:"first.py",
+ text:"As programs grow, add <b>comments</b> that explain in plain language what the code does. A comment starts with <code>#</code>, and everything from the <code>#</code> to the end of the line is ignored by Python.",
+ code:'# ask the user to type their name\nname = input("What is your name? ")\n# print a welcome message\nprint("Welcome " + name)\n# read the last name and the balance\nlastname = input("What is your last name? ")\nbalance = float(input("Account balance? "))\n# find the data type of the balance\nprint(type(balance))\n# print the message, formatted\nprint(f"{name:10}, {lastname:20} balance: {balance:.2f}")',stdin:"Maira\nKotsovoulou\n5432.4324",
+ ask:"Do the comments change the output?",choices:["yes, they are printed","no, Python ignores them"],ans:1},
+
+{sec:"Built-in functions",id:"builtins",title:"What is a function?",file:"second.py",
+ text:"You've already used several <b>built-in functions</b>: <code>print</code>, <code>input</code>, <code>type</code>, <code>str</code>, <code>int</code>, <code>float</code>. A function is a block of code that runs only when it is <b>called</b>. The values you pass in the brackets are its <b>arguments</b>, and it may <b>return</b> a value to you. In a new file, <code>second.py</code>, let's try <code>max()</code>.",
+ code:"# find the largest number\nlargest = max(5, 10, 6, 8)\nprint(largest)",ask:"What is printed?",choices:["5","8","10"],ans:2},
+{title:"max() with words",file:"second.py",
+ text:"Give <code>max()</code> words instead of numbers and it returns the one that comes <b>last in alphabetical order</b>.",
+ code:'# find the last word in alphabetical order\nlastInOrder = max("Mike", "Zoom", "John", "Vicky")\nprint(lastInOrder)',ask:"Which word is printed?",choices:["Vicky","Zoom","Mike"],ans:1},
+{title:"max() with one string",file:"second.py",
+ text:"Give it a single string and it looks at each <b>character</b>. Careful: in Python's ordering, every lowercase letter comes after every uppercase one.",
+ code:"# find the largest character in alphabetical order\nlargestCharacter = max('Hello world')\nprint(largestCharacter)",ask:"Which character is printed?",choices:["H","w","o"],ans:1},
+{title:"len(): count the letters",file:"second.py",
+ text:"<code>len()</code> returns the length of something: for a string, the number of characters.",
+ code:'# count the letters of a string\nname = "Smith"\nletters = len(name)\nprint(f"{name} has {letters} letters")',ask:"What is printed?",choices:["Smith has 4 letters","Smith has 5 letters","Smith has letters letters"],ans:1},
+{title:"round()",file:"second.py",
+ text:"<code>round(x)</code> rounds to the nearest whole number. Give it a second argument and it keeps that many decimal places: <code>round(x, 2)</code>.",
+ code:'x = 5.6543\ny = round(x)\nprint(f"x was {x} and rounded it is {y}")\nprint(round(x, 2))',ask:"What is y?",choices:["5","6","5.65"],ans:1},
+{title:"Your turn",file:"second.py",
+ text:"Free play with the other built-ins from the slides: <code>min()</code> finds the smallest, <code>sum()</code> adds up a list, <code>abs()</code> removes the minus sign. Change the code and the keyboard answer, then run it as often as you like.",
+ code:'numbers = [5, 10, 6, 8]\nprint(min(numbers), max(numbers), sum(numbers))\nprint(abs(-7))\nword = input("Type a word: ")\nprint(f"{word} has {len(word)} letters")',stdin:"Python"}
+];
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const done=new Set();
+const nums=t=>t.split('\n').map((_,k)=>k+1).join('<br>');
+
+$("navLinks").innerHTML=S.filter(s=>s.sec).map(s=>`<a href="#${s.id}">${esc(s.sec)}</a>`).join('');
+
+$("lab").innerHTML=S.map((s,i)=>`${s.sec?`<div class="sec" id="${s.id}"><h2>${esc(s.sec)}</h2></div>`:''}
+<article class="step" id="step-${i}">
+ <div class="txt"><h3>${i+1}. ${esc(s.title)}</h3><p>${s.text}</p>
+ ${s.ask?`<div class="guess"><span>Predict first: ${esc(s.ask)}</span><div class="chips" data-i="${i}">${s.choices.map((c,k)=>`<button type="button" aria-pressed="false" data-k="${k}">${esc(c)}</button>`).join('')}</div><div class="verdict" id="v-${i}" aria-live="polite"></div></div>`:''}
+ </div>
+ <div class="term">
+  <div class="tab"><b>${esc(s.file)}</b></div>
+  <div class="code"><span class="ln" aria-hidden="true">${nums(s.code)}</span><textarea id="code-${i}" spellcheck="false" aria-label="Python code for step ${i+1}, file ${esc(s.file)}" rows="${s.code.split('\n').length}">${esc(s.code)}</textarea></div>
+  ${s.stdin!=null?`<div class="kbd"><label for="in-${i}">⌨ Keyboard: what the user types, one answer per line</label><textarea id="in-${i}" spellcheck="false" rows="${s.stdin.split('\n').length}">${esc(s.stdin)}</textarea></div>`:''}
+  <div class="acts"><button type="button" class="run" data-run="${i}" disabled>▶ Run</button><button type="button" class="ghost" data-reset="${i}">Reset code</button></div>
+  <pre class="out" id="out-${i}" aria-live="polite"></pre>
+  <div id="note-${i}">${s.tip?`<div class="tip">${s.tip}</div>`:''}</div>
+ </div>
+</article>`).join('');
+
+function fit(t){t.style.height='auto';t.style.height=t.scrollHeight+'px';t.previousElementSibling.innerHTML=nums(t.value)}
+document.querySelectorAll('.code textarea').forEach(t=>{requestAnimationFrame(()=>fit(t));addEventListener('resize',()=>fit(t));t.addEventListener('input',()=>fit(t));t.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run(+t.id.slice(5))}})});
+
+const pick={};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.run)run(+b.dataset.run);
+ else if(b.dataset.reset){const i=+b.dataset.reset,t=$('code-'+i);t.value=S[i].code;fit(t);const k=$('in-'+i);if(k)k.value=S[i].stdin}
+ else if(b.parentElement?.classList.contains('chips')){
+  const i=+b.parentElement.dataset.i;pick[i]=+b.dataset.k;
+  b.parentElement.querySelectorAll('button').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.classList.remove('right','wrong')});
+  $('v-'+i).textContent='Now press Run to check.';
+ }
+});
+
+let py=null,runner=null;
+const PY=`
+import sys, io, traceback, builtins
+_feed = []
+def _input(prompt=""):
+    sys.stdout.write(str(prompt))
+    if not _feed:
+        sys.stdout.write("\\n")
+        raise EOFError("the program wanted more input than the keyboard box has")
+    v = _feed.pop(0)
+    sys.stdout.write("\\x01" + v + "\\x02\\n")
+    return v
+builtins.input = _input
+def _run(src, fname, stdin):
+    global _feed
+    _feed = stdin.split("\\n") if stdin != "" else []
+    buf = io.StringIO()
+    err = None
+    old = sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    print("$ python " + fname)
+    try:
+        code = compile(src, fname, "exec")
+        exec(code, {"__name__": "__main__"})
+    except SyntaxError as e:
+        err = type(e).__name__
+        print("".join(traceback.format_exception_only(type(e), e)).rstrip())
+    except BaseException as e:
+        err = type(e).__name__
+        frames = [f for f in traceback.extract_tb(e.__traceback__) if f.filename == fname]
+        print("Traceback (most recent call last):")
+        lines = src.split("\\n")
+        for f in frames:
+            print(f'  File "{fname}", line {f.lineno}, in <module>')
+            if 0 < f.lineno <= len(lines):
+                print("    " + lines[f.lineno-1].strip())
+        print("".join(traceback.format_exception_only(type(e), e)).rstrip())
+    finally:
+        sys.stdout, sys.stderr = old
+    return buf.getvalue().rstrip("\\n") + "\\n$ ", err
+`;
+(async()=>{
+ try{
+  py=await loadPyodide();py.runPython(PY);runner=py.globals.get('_run');
+  $('status').classList.add('ok');$('status').lastElementChild.textContent='Python '+py.runPython('import sys; sys.version.split()[0]')+' is ready';
+  document.querySelectorAll('.run').forEach(b=>b.disabled=false);
+ }catch(e){$('status').lastElementChild.textContent='Python could not load. Check your connection and reload.'}
+})();
+
+const GEN={SyntaxError:"<b>SyntaxError</b>: Python couldn't read the file, so none of it ran. Check the line it points to for missing quotes or brackets.",
+ NameError:"<b>NameError</b>: a name was used before it was given a value. Check the spelling, or whether you forgot the quotes around some text.",
+ TypeError:"<b>TypeError</b>: this operation doesn't work with these types, for example joining a str and a float with +. Use str() or an f-string.",
+ ValueError:"<b>ValueError</b>: the value can't be converted, for example float(\"abc\"). Check what's in the keyboard box.",
+ EOFError:"<b>EOFError</b>: the program called input() more times than there are lines in the keyboard box. Add another answer.",
+ ZeroDivisionError:"<b>ZeroDivisionError</b>: you can't divide by zero.",
+ IndentationError:"<b>IndentationError</b>: a line starts with unexpected spaces. In Python, spaces at the start of a line matter."};
+
+function run(i){
+ if(!runner)return;
+ const s=S[i],src=$('code-'+i).value,k=$('in-'+i),stdin=k?k.value.replace(/\n+$/,''):'';
+ let out,err;
+ try{const r=runner(src,s.file,stdin);[out,err]=r.toJs();r.destroy()}catch(e){out=String(e);err='SyntaxError'}
+ $('out-'+i).innerHTML=out.split('\n').map(l=>{
+  if(/^(Traceback|  File|\w+Error)/.test(l))return `<span class="e">${esc(l)}</span>`;
+  if(l.startsWith('$'))return `<span class="c">${esc(l)}</span>`;
+  return esc(l).replace(/\x01([\s\S]*?)\x02/g,'<span class="u">$1</span>');
+ }).join('\n');
+ const why=err&&(s.why?.[err]||GEN[err]);
+ $('note-'+i).innerHTML=(why?`<div class="why">${why}</div>`:'')+(s.tip?`<div class="tip">${s.tip}</div>`:'');
+ if(s.ask){const v=$('v-'+i),c=document.querySelector(`.chips[data-i="${i}"]`);
+  if(pick[i]!=null){const b=c.children[pick[i]];const ok=pick[i]===s.ans;c.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(ok?'right':'wrong');if(!ok)c.children[s.ans].classList.add('right');v.textContent=ok?'Nice prediction ✓':'Not quite. The right answer is highlighted.'}
+  else v.textContent='Answer: '+s.choices[s.ans];}
+ done.add(i);$('step-'+i).classList.add('done');$('prog').style.width=(done.size/S.length*100)+'%';
+}
+}
+</script>
+
+</body>
+</html>
