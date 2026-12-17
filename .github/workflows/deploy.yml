@@ -26,6 +26,8 @@ jobs:
         run: pip install -r requirements.txt
       - name: Build the site
         run: jupyter lite build
+      - name: Add lab demos
+        run: cp -r labs dist/labs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist

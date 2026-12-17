@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 1 lab: talking to Python</title>
+<meta name="claude:search" content="An interactive Python lab for beginners: step through the Python REPL, guess what each line will do, then run real Python in the browser. Covers variables, data types, type casting, arithmetic operators, precedence, strings, booleans and common errors such as NameError, IndexError and ValueError. Looks like a dark code terminal beside numbered lesson steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#111d47;--line:#223070;--ink:#eef1ff;--dim:#a9b3dd;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c;--mono:"Red Hat Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",sans-serif;line-height:1.05;margin:0}
+code,pre,textarea{font-family:var(--mono)}code{overflow-wrap:anywhere;color:var(--teal)}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:1240px;margin:auto;padding:40px 20px 28px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+.top h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+.top p{color:var(--dim);max-width:60ch;margin:14px 0 0}
+.status{display:inline-flex;gap:8px;align-items:center;margin-top:18px;font-size:14px;color:var(--dim)}
+.status i{width:10px;height:10px;border-radius:50%;background:var(--yel)}
+.status.ok i{background:var(--teal)}
+.hero{background:#060c22;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px #0008}
+.hero .bar{display:flex;gap:6px;padding:10px 14px;background:#0e1838}
+.hero .bar b{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.hero pre{margin:0;padding:18px 20px;font-size:15px;line-height:1.7;min-height:230px;white-space:pre-wrap}
+.p{color:var(--yel)}.e{color:#ff8a76}.o{color:var(--ink)}.c{color:var(--dim)}
+.cur{display:inline-block;width:9px;height:1.1em;vertical-align:-3px;background:var(--teal);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+@media(max-width:820px){.top{grid-template-columns:1fr}}
+</style>
+<header class="top">
+  <div>
+    <h1>Week 1 lab: talk to Python, one line at a time</h1>
+    <p>This is the hands-on part of week 1. Every box below is a line you would type at Python's <code>&gt;&gt;&gt;</code> prompt. Guess what Python will answer, then press <b>Run</b>. It's real Python running in your browser, and your variables carry over from step to step, just like in the REPL.</p>
+    <div class="status" id="status"><i></i><span>Starting Python…</span></div>
+  </div>
+  <div class="hero" aria-hidden="true">
+    <div class="bar"><b></b><b></b><b></b></div>
+<pre id="heroPre"><span class="c">$ python3</span>
+<span class="p">&gt;&gt;&gt; </span>x
+<span class="e">NameError: name 'x' is not defined</span>
+<span class="p">&gt;&gt;&gt; </span>x = 10
+<span class="p">&gt;&gt;&gt; </span>type(x)
+<span class="o">&lt;class 'int'&gt;</span>
+<span class="p">&gt;&gt;&gt; </span>f"x is {x}"
+<span class="o">'x is 10'</span>
+<span class="p">&gt;&gt;&gt; </span><span class="cur"></span></pre>
+  </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:#0b1433ee;backdrop-filter:blur(6px);border-block:1px solid var(--line)}
+.nav>div:first-child{max-width:1240px;margin:auto;padding:8px 20px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;color:var(--dim);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px}
+.nav a:hover{color:var(--ink);background:var(--panel)}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav" aria-label="Lab sections"><div id="navLinks"></div><div class="prog"><i id="prog"></i></div></nav>
+
+<style>
+main{max-width:1240px;margin:auto;padding:28px 20px 60px}
+.sec{margin:36px 0 14px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.sec h2{font-size:clamp(26px,4vw,34px);font-weight:800}
+.sec span{color:var(--dim)}
+.step{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
+.step.done{border-color:#2f6f86}
+.txt{padding:20px 22px}
+.txt h3{font-size:20px;font-weight:500;margin-bottom:8px}
+.txt p{margin:0 0 10px;color:var(--dim)}.txt p b{color:var(--ink)}
+.guess{margin-top:12px}.guess>span{display:block;font-size:14px;color:var(--yel);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#0b1433;color:var(--ink);font-family:var(--mono);font-size:14px}
+.chips button[aria-pressed=true]{border-color:var(--yel);background:#2a2a1a}
+.chips button.right{border-color:var(--teal);background:#103a40}
+.chips button.wrong{border-color:var(--red);background:#3a1712}
+.verdict{margin-top:10px;font-size:15px;min-height:1.5em}
+.term{background:#060c22;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.code{display:flex;gap:10px;padding:14px 16px 6px;align-items:flex-start}
+.code .p{font-family:var(--mono);padding-top:2px;flex:none;line-height:1.7}
+.code textarea{flex:1;background:transparent;border:0;color:var(--ink);font-size:16px;line-height:1.7;resize:none;padding:2px 0;overflow:hidden;outline-offset:4px}
+.acts{display:flex;gap:8px;padding:6px 16px 12px;flex-wrap:wrap}
+.run{min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--teal);color:#06202a;font-weight:600}
+.run:disabled{opacity:.45;cursor:wait}
+.ghost{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--dim)}
+.out{margin:0;padding:12px 16px 16px;border-top:1px dashed var(--line);font-size:15px;line-height:1.6;white-space:pre-wrap;min-height:52px;color:var(--ink)}
+.out:empty::before{content:"Output appears here";color:#56609a}
+.why{margin:0 16px 16px;padding:12px 14px;border-radius:10px;background:#3a1712;border-left:4px solid var(--red);font-size:15px}
+.why b{color:#ffb4a6}
+.tip{margin:0 16px 16px;padding:12px 14px;border-radius:10px;background:#0f2f45;border-left:4px solid var(--teal);font-size:15px}
+@media(max-width:820px){.step{grid-template-columns:1fr}.term{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<main id="lab"></main>
+
+<style>
+.end{background:var(--yel);color:#141a33}
+.end div{max-width:1240px;margin:auto;padding:44px 20px;display:grid;gap:24px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+.end h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+.end ol{margin:0;padding-left:20px}.end li{margin:6px 0}
+.end code{color:#1d2a8a;font-weight:600}
+@media(max-width:820px){.end div{grid-template-columns:1fr}}
+</style>
+<section class="end">
+  <div>
+    <div>
+      <h2>Now do it in your own Codespace</h2>
+      <p>The browser version is for practice. Your real work happens in your GitHub Codespace, where you'll also write scripts (.py files) next week.</p>
+    </div>
+    <ol>
+      <li>Open your Codespace and click into the <b>Terminal</b>.</li>
+      <li>Type <code>python3</code> and press Enter. You'll see the <code>&gt;&gt;&gt;</code> prompt.</li>
+      <li>Retype the lines from this lab yourself, typing them out rather than pasting.</li>
+      <li>Leave the REPL with <code>exit()</code> (or press Ctrl+D).</li>
+    </ol>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+<script>
+{
+const S=[
+{sec:"The REPL",id:"repl",title:"Meet the prompt",
+ text:"<b>REPL</b> stands for Read, Evaluate, Print, Loop. Python reads what you type, works it out, prints the answer and waits for the next line. Let's start by asking for something that doesn't exist yet.",
+ code:"x",ask:"What will Python say?",choices:["0","nothing","an error"],ans:2,
+ why:{NameError:"<b>NameError</b>: you used a name Python has never seen. Every variable must be given a value before you use it."}},
+{title:"Create a variable",
+ text:"<code>=</code> is <b>assignment</b>: Python works out the right-hand side and stores it under the name on the left. An assignment prints nothing. Typing a name on its own line shows its value, and <code>print()</code> does the same in scripts.",
+ code:"x = 10\nprint(x)\nx"},
+{title:"Ask for the type",
+ text:"Every value has a <b>data type</b>. <code>type()</code> tells you which one.",
+ code:"type(x)",ask:"What type is 10?",choices:["int","float","str"],ans:0},
+{title:"Leave and come back",
+ text:"The REPL only remembers while it's open. Type <code>exit()</code> and every variable is gone. Run this, then run the step again: the first line restarts Python, so <code>x</code> is unknown.",
+ code:"exit()\ntype(x)",ask:"After exit(), does Python still know x?",choices:["yes, it's an int","no, NameError"],ans:1,
+ why:{NameError:"<b>NameError</b> again: a fresh session starts empty. To keep your work, save it in a .py file (that's next week's lab)."}},
+
+{sec:"Numbers",id:"numbers",title:"Whole numbers and decimals",
+ text:"A number with a decimal point is a <b>float</b>. Let's define both again.",
+ code:"x = 10\ny = 1.3\ntype(y)",ask:"What type is 1.3?",choices:["int","float","decimal"],ans:1},
+{title:"Mixing int and float",
+ text:"When you combine an int with a float, Python gives you a float so that no detail is lost.",
+ code:"x + y",ask:"10 + 1.3 gives…",choices:["11","11.3","an error"],ans:1},
+{title:"Type casting",
+ text:"<b>Casting</b> converts a value to another type. <code>int()</code> cuts off the decimal part. It doesn't round.",
+ code:"int(y)\nx + int(y)",ask:"What is x + int(y)?",choices:["11","11.3","12"],ans:0},
+{title:"An assignment that isn't maths",
+ text:"In maths, <code>x = x + 1</code> is impossible. In Python, the right-hand side is worked out <b>first</b> (10 + 1), then the result is stored back in <code>x</code>. <code>x += 1</code> is the short way to write the same thing.",
+ code:"x = x + 1\nx\nx += 1\nx",ask:"After both lines, x is…",choices:["10","11","12"],ans:2},
+
+{sec:"Operators",id:"operators",title:"Arithmetic operators",
+ text:"<code>*</code> multiplies, <code>**</code> raises to a power, <code>/</code> always divides to a float, <code>//</code> divides and drops the remainder, and <code>%</code> (modulo) gives the remainder.",
+ code:"10 * 2\n2 ** 3\n10 / 3\n10 // 3\n10 % 3",ask:"What is 10 % 3?",choices:["3","1","3.33"],ans:1},
+{title:"Order of precedence",
+ text:"As in maths, <code>**</code> comes first, then <code>* / // %</code>, then <code>+ -</code>. Brackets override everything, so use them to say what you mean.",
+ code:"1 * 3 + 1 / 5 - 1\n2 * 3 + 2\n2 * (3 + 2)",ask:"What is 2 * (3 + 2)?",choices:["8","10","12"],ans:1},
+
+{sec:"Strings",id:"strings",title:"Text is a string",
+ text:"Text goes inside quotes, single or double. Its type is <b>str</b>, and <code>len()</code> counts its characters.",
+ code:'name = "Bob"\nprint(name)\ntype(name)\nlen(name)',ask:"len(\"Bob\") is…",choices:["2","3","4"],ans:1},
+{title:"Indexing: counting from 0",
+ text:"Each character has a position, called an <b>index</b>, starting at <b>0</b>. So \"Bob\" has positions 0, 1 and 2. Negative indexes count from the end.",
+ code:"name[0]\nname[2]\nname[-1]\nname[3]",ask:"What does name[3] give?",choices:["'b'","''","an error"],ans:2,
+ why:{IndexError:"<b>IndexError</b>: position 3 doesn't exist. A string of length 3 has indexes 0 to 2."}},
+{title:"f-strings",
+ text:"An <b>f-string</b> (a string with an <code>f</code> before the quote) puts values straight into text inside <code>{ }</code>. It's how modern Python builds messages.",
+ code:'f"Hello, {name}! Your name has {len(name)} letters."'},
+
+{sec:"Booleans",id:"booleans",title:"True and False",
+ text:"A <b>bool</b> has only two values, <code>True</code> and <code>False</code> (capital letters). Cast to int, False is 0 and True is 1.",
+ code:"adult = False\ntype(adult)\nint(adult)\nint(True)",ask:"int(False) is…",choices:["0","1","an error"],ans:0},
+
+{sec:"Strings vs numbers",id:"mixing",title:"Adding two strings",
+ text:"<code>+</code> on numbers adds; <code>+</code> on strings <b>joins</b> them (concatenation).",
+ code:'x = "1"\ny = "2"\nx + y',ask:'What is "1" + "2"?',choices:["3","'12'","an error"],ans:1},
+{title:"Cast first, then calculate",
+ text:"To do maths with text that holds digits, such as anything typed by a user, cast it to a number first.",
+ code:"int(x) + int(y)",ask:"int(\"1\") + int(\"2\") is…",choices:["3","'12'","12"],ans:0},
+{title:"When casting fails",
+ text:"<code>int()</code> only works on text that looks like a whole number.",
+ code:"int(name)",ask:'What happens with int("Bob")?',choices:["0","3","an error"],ans:2,
+ why:{ValueError:"<b>ValueError</b>: the type is right (a string), but its value can't be turned into an int."}},
+{title:"Your turn",
+ text:"Free play. Change the code and run it as many times as you like. Try <code>float(\"2.5\") * 2</code>, <code>str(42) + \"!\"</code> or <code>\"ha\" * 3</code>.",
+ code:'"ha" * 3'}
+];
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const done=new Set();
+
+$("navLinks").innerHTML=S.filter(s=>s.sec).map(s=>`<a href="#${s.id}">${esc(s.sec)}</a>`).join('');
+
+$("lab").innerHTML=S.map((s,i)=>`${s.sec?`<div class="sec" id="${s.id}"><h2>${esc(s.sec)}</h2></div>`:''}
+<article class="step" id="step-${i}">
+ <div class="txt"><h3>${i+1}. ${esc(s.title)}</h3><p>${s.text}</p>
+ ${s.ask?`<div class="guess"><span>Predict first: ${esc(s.ask)}</span><div class="chips" data-i="${i}">${s.choices.map((c,k)=>`<button type="button" aria-pressed="false" data-k="${k}">${esc(c)}</button>`).join('')}</div><div class="verdict" id="v-${i}" aria-live="polite"></div></div>`:''}
+ </div>
+ <div class="term">
+  <div class="code"><span class="p" aria-hidden="true">${s.code.split('\n').map(()=>'&gt;&gt;&gt;').join('<br>')}</span><textarea id="code-${i}" spellcheck="false" aria-label="Python code for step ${i+1}" rows="${s.code.split('\n').length}">${esc(s.code)}</textarea></div>
+  <div class="acts"><button type="button" class="run" data-run="${i}" disabled>Run</button><button type="button" class="ghost" data-reset="${i}">Reset code</button></div>
+  <pre class="out" id="out-${i}" aria-live="polite"></pre>
+  <div id="note-${i}"></div>
+ </div>
+</article>`).join('');
+
+function fit(t){t.style.height='auto';t.style.height=t.scrollHeight+'px';const p=t.previousElementSibling;p.innerHTML=t.value.split('\n').map(()=>'&gt;&gt;&gt;').join('<br>')}
+document.querySelectorAll('.code textarea').forEach(t=>{requestAnimationFrame(()=>fit(t));addEventListener('resize',()=>fit(t));t.addEventListener('input',()=>fit(t));t.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run(+t.id.slice(5))}})});
+
+const pick={};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.run)run(+b.dataset.run);
+ else if(b.dataset.reset){const i=+b.dataset.reset,t=$('code-'+i);t.value=S[i].code;fit(t)}
+ else if(b.parentElement?.classList.contains('chips')){
+  const i=+b.parentElement.dataset.i;pick[i]=+b.dataset.k;
+  b.parentElement.querySelectorAll('button').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.classList.remove('right','wrong')});
+  $('v-'+i).textContent='Now press Run to check.';
+ }
+});
+
+let py=null,runner=null;
+const PY=`
+import ast, sys, io, traceback
+ns = {"__name__": "__main__"}
+def _run(src):
+    global ns
+    buf = io.StringIO()
+    out = []
+    err = None
+    old = sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    try:
+        for line_src in _split(src):
+            print(">>> " + line_src.replace("\\n", "\\n... "))
+            if line_src.strip() in ("exit()", "quit()"):
+                ns.clear(); ns["__name__"] = "__main__"
+                print("(Python closed. A new session starts with no variables.)")
+                print("$ python3")
+                continue
+            try:
+                exec(compile(ast.parse(line_src, mode="single"), "<stdin>", "single"), ns)
+            except BaseException as e:
+                err = err or type(e).__name__
+                print("Traceback (most recent call last):")
+                print('  File "<stdin>", line 1, in <module>')
+                print("".join(traceback.format_exception_only(type(e), e)).rstrip())
+    except SyntaxError as e:
+        err = "SyntaxError"
+        print("".join(traceback.format_exception_only(type(e), e)).rstrip())
+    finally:
+        sys.stdout, sys.stderr = old
+    return buf.getvalue(), err
+def _split(src):
+    tree = ast.parse(src)
+    lines = src.split("\\n")
+    return ["\\n".join(lines[n.lineno-1:n.end_lineno]) for n in tree.body]
+`;
+(async()=>{
+ try{
+  py=await loadPyodide();py.runPython(PY);runner=py.globals.get('_run');
+  $('status').classList.add('ok');$('status').lastElementChild.textContent='Python '+py.runPython('import sys; sys.version.split()[0]')+' is ready';
+  document.querySelectorAll('.run').forEach(b=>b.disabled=false);
+ }catch(e){$('status').lastElementChild.textContent='Python could not load. Check your connection and reload.'}
+})();
+
+function run(i){
+ if(!runner)return;
+ const s=S[i],src=$('code-'+i).value;
+ let out,err;
+ try{const r=runner(src);[out,err]=r.toJs();r.destroy()}catch(e){out=String(e);err='SyntaxError'}
+ const o=$('out-'+i);o.innerHTML=out.split('\n').map(l=>/^(Traceback|  File|\w+Error)/.test(l)?`<span class="e">${esc(l)}</span>`:/^(>>>|\.\.\.) /.test(l)?`<span class="p">${esc(l.slice(0,4))}</span><span class="c">${esc(l.slice(4))}</span>`:l.startsWith('(')||l.startsWith('$')?`<span class="c">${esc(l)}</span>`:esc(l)).join('\n').trim();
+ const why=err&&(s.why?.[err]||{SyntaxError:"<b>SyntaxError</b>: Python couldn't read this line. Check quotes, brackets and spelling.",NameError:"<b>NameError</b>: that name hasn't been given a value yet. Run the earlier steps first, or check the spelling.",TypeError:"<b>TypeError</b>: this operation doesn't work with these types, for example adding a str to an int.",ZeroDivisionError:"<b>ZeroDivisionError</b>: you can't divide by zero."}[err]);
+ $('note-'+i).innerHTML=why?`<div class="why">${why}</div>`:'';
+ if(s.ask){const v=$('v-'+i),c=document.querySelector(`.chips[data-i="${i}"]`);
+  if(pick[i]!=null){const b=c.children[pick[i]];const ok=pick[i]===s.ans;b.classList.add(ok?'right':'wrong');if(!ok)c.children[s.ans].classList.add('right');v.textContent=ok?'Nice prediction ✓':'Not quite. The right answer is highlighted.'}
+  else v.textContent='Answer: '+s.choices[s.ans];}
+ done.add(i);$('step-'+i).classList.add('done');$('prog').style.width=(done.size/S.length*100)+'%';
+}
+}
+</script>
+
+</body>
+</html>
