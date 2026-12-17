@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ODS6001 labs</title>
+<meta name="description" content="Index of the interactive ODS6001 Python lab demos, grouped by week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#111d47;--line:#223070;--ink:#eef1ff;--dim:#a9b3dd;--teal:#4fc1c6;--yel:#f7e463;--mono:"Red Hat Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif}
+h1,h2,h3{font-family:"Red Hat Display",sans-serif;line-height:1.05;margin:0}
+code{font-family:var(--mono);color:var(--teal)}
+a{color:inherit}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.top{max-width:1100px;margin:auto;padding:44px 20px 20px}
+.top h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+.top p{color:var(--dim);max-width:62ch;margin:14px 0 0}
+main{max-width:1100px;margin:auto;padding:10px 20px 60px}
+.week{margin:34px 0 0}
+.week h2{font-size:clamp(24px,4vw,30px);font-weight:800;display:flex;gap:12px;align-items:baseline}
+.week h2 span{font:500 15px "Red Hat Text",sans-serif;color:var(--dim)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin-top:14px}
+.card{display:flex;flex-direction:column;gap:8px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;text-decoration:none;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--teal);transform:translateY(-2px)}
+.card .tag{font:600 13px var(--mono);color:var(--yel)}
+.card h3{font-size:20px;font-weight:500}
+.card p{margin:0;color:var(--dim);font-size:15px}
+.card .go{margin-top:auto;padding-top:6px;color:var(--teal);font-weight:600;font-size:15px}
+.new{margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--teal);color:#06202a;font:600 11px "Red Hat Text",sans-serif;vertical-align:2px}
+.note{color:#56609a;font-size:13px;margin-top:40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>ODS6001 labs</h1>
+  <p>Hands-on Python, week by week. Each lab runs real Python in your browser: predict what the code will do, press <b>Run</b>, then try it yourself in your Codespace.</p>
+</header>
+<main id="list" aria-live="polite"></main>
+
+<script>
+/* ===================== HOW TO UPDATE =====================
+   1. Name new lab files  weekN-lab-demo-M.html  and upload them to labs/.
+      They appear here automatically, grouped by week (title taken from the page's <title>).
+   2. Optional: add an entry to LABS below to set a nicer title, a one-line description,
+      or to list a page whose filename doesn't follow the pattern.
+   3. Optional: name the week's topic in WEEKS.
+   ========================================================= */
+const REPO = "mkotsovoulou/ods6001-lite";   // GitHub repo that hosts this site
+const FOLDER = "labs";
+
+const WEEKS = {
+  1: "Talking to Python",
+};
+
+const LABS = [
+  {file:"week1-lab-demo-1.html", week:1, title:"Talk to Python, one line at a time",
+   desc:"The REPL, variables, data types, type casting, operators, strings and common errors."},
+  {file:"week1-lab-demo-2.html", week:1, title:"Write your first programs",
+   desc:"Scripts, input(), concatenation, float() and str(), f-strings, comments and built-in functions."},
+];
+
+/* ---------- nothing below needs editing ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function parse(file){
+  const m=file.match(/^week(\d+)-lab-demo-(\d+)\.html$/i);
+  return m?{week:+m[1],demo:+m[2]}:{week:null,demo:null};
+}
+
+async function discover(){
+  try{
+    const r=await fetch(`https://api.github.com/repos/${REPO}/contents/${FOLDER}`);
+    if(!r.ok)return [];
+    return (await r.json()).filter(f=>f.type==="file"&&/\.html$/i.test(f.name)&&f.name.toLowerCase()!=="index.html").map(f=>f.name);
+  }catch(e){return []}
+}
+
+async function pageTitle(file){
+  try{
+    const r=await fetch(file);if(!r.ok)return null;
+    const t=(await r.text()).match(/<title>([^<]*)<\/title>/i);
+    if(!t)return null;const s=t[1].replace(/^Week\s*\d+\s*lab:\s*/i,"").trim();return s.charAt(0).toUpperCase()+s.slice(1);
+  }catch(e){return null}
+}
+
+function render(items){
+  const groups={};
+  items.forEach(it=>{const k=it.week??"other";(groups[k]=groups[k]||[]).push(it)});
+  const keys=Object.keys(groups).sort((a,b)=>(a==="other")-(b==="other")||a-b);
+  document.getElementById("list").innerHTML=keys.map(k=>{
+    const list=groups[k].sort((a,b)=>(a.demo??99)-(b.demo??99)||a.file.localeCompare(b.file));
+    const head=k==="other"?"More labs":`Week ${k}`;
+    return `<section class="week" id="week-${k}"><h2>${head}${WEEKS[k]?`<span>${esc(WEEKS[k])}</span>`:""}</h2>
+    <div class="grid">${list.map(it=>`<a class="card" href="${esc(it.file)}">
+      <span class="tag">${it.demo?`Lab demo ${it.demo}`:"Lab"}${it.isNew?'<span class="new">NEW</span>':""}</span>
+      <h3>${esc(it.title)}</h3>${it.desc?`<p>${esc(it.desc)}</p>`:""}
+      <span class="go">Open lab →</span></a>`).join("")}</div></section>`;
+  }).join("")+`<p class="note">New labs appear here automatically.</p>`;
+}
+
+(async()=>{
+  const known=new Map(LABS.map(l=>[l.file,l]));
+  const items=LABS.map(l=>({...parse(l.file),...l}));
+  render(items);                                    // show the known list straight away
+  const found=(await discover()).filter(f=>!known.has(f));
+  if(!found.length)return;
+  for(const f of found){
+    const p=parse(f);
+    items.push({file:f,...p,title:(await pageTitle(f))||f.replace(/\.html$/i,"").replace(/-/g," "),isNew:true});
+  }
+  render(items);
+})();
+</script>
+</body>
+</html>
